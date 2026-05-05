@@ -1,0 +1,37 @@
+# Listing Feed - React Native + Firestore
+
+## Firestore Structure
+Collection: listings
+
+Fields:
+- title (string)
+- category (string)
+- area (string)
+- createdAt (timestamp)
+
+---
+
+## Query Strategy
+- where(category)
+- where(area)
+- orderBy(createdAt desc)
+- limit(6)
+- startAfter(lastDoc)
+
+---
+
+## Pagination
+Cursor-based pagination using Firestore startAfter.
+
+---
+
+## Count
+Used getCountFromServer() to avoid fetching all documents.
+
+---
+
+## getDocs vs onSnapshot
+Used getDocs because:
+- No real-time requirement
+- Lower cost
+- Better control over pagination
